@@ -78,10 +78,10 @@ beat("So I picked Ben. And Zoe. And every kid who ever got picked last. They pop
       d("remy", "face", "w14", face="joy"), d("kai", "face", "w14", face="joy"), d("ben", "hop", "w15"), d("zoe", "hop", "w16")],
      [s("ben", 0, "wide", 15, pose_at="w3+0.05"), s("zoe", "w4", "wide", -15, pose_at="w5+0.4"), s("theo", "w6", "medium", 0), s(["remy", "theo", "kai"], "w12", "wide", 0, "high")], life=(0, 0))
 beat("Now everybody had a team. Everybody except the principal.",
-     {"theo": [-2, 0.5, -5], "lily": [2, 0.5, 5], "ben": [-6, -1, -10], "zoe": [6, -1, 10], "remy": [-4, -4, 0], "kai": [4, -4, 0], "principal": [16, 0, 15]},
+     {"theo": [-2, 0.5, -5], "lily": [2, 0.5, 5], "ben": [-6, -1, -10], "zoe": [6, -1, 10], "remy": [-4, -4, 0], "kai": [4, -4, 0], "principal": [13, 0.5, 10]},
      [d("theo", "hop", "w2"), d("lily", "hop", "w3"), d("theo", "face", face="joy"), d("lily", "face", face="joy"), d("ben", "hop", "w1"), d("zoe", "hop", "w2"), d("remy", "pose", "w3", pose=UP, face="joy"), d("kai", "pose", "w3", pose=UP, face="joy"),
       d("principal", "face", face="sus"), d("principal", "look", "w6", turn=40), d("principal", "look", "w8", turn=-30), d("principal", "face", "w8", face="worried")],
-     [s(["ben", "theo", "lily", "zoe"], 0, "wide", 0, world_az=True), s("principal", "w5", "wide", 0), s("principal", "w8", "medium", 10)], life=(0, 0))
+     [s(["ben", "theo", "lily", "zoe"], 0, "wide", 0, world_az=True), s("principal", "w5", "medium", 0), s("principal", "w8", "close", 10)], life=(0, 0))
 beat("He looked down. \"Um... pick me?\"", {"principal": [0, 0.5, 0], "theo": [-6.5, -1, -40], "lily": [6.5, -1, 40]},
      [d("principal", "look", "w1", nod=30), d("principal", "sink", "w2", to=1.6, dur=0.4, slam=True), d("principal", "face", "w2", face="shock"), d("principal", "look", "w3-0.1", nod=0),
       d("principal", "wave", "w3+0.2", face="worried"), d("principal", "sink", "w5+0.6", to=8.5, dur=0.4, slam=True)],
