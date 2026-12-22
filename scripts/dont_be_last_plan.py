@@ -1,6 +1,6 @@
 """Staging for "Don't Be Last": writes bounce/clips/dont_be_last/plan.json."""
 import json, os
-D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bounce", "clips", "dont_be_last")
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bounce", "clips", os.environ.get("CLIP", "dont_be_last"))
 def d(who, do, at=0, **k): return dict(who=who, do=do, at=at, **k)
 def s(on, at=0, size="medium", az=0, height="chest", **k): return dict(on=on, at=at, size=size, az=az, height=height, **k)
 UP = {"rarm.swing": 165, "larm.swing": 165}
@@ -23,7 +23,7 @@ beat("Monday, soccer. Goodbye, Ben.", {"ben": [0, 0.5, 0], "kai": [-6, -1, -40]}
 beat("Tuesday, tag. Goodbye, Zoe.", {"zoe": [-9, 0.5, -90], "nora": [6, -1, 40]},
      [d("zoe", "run", 0, to=[0, 0.5], stop=True), d("nora", "face", face="joy"), d("zoe", "turn", "w1+0.4", yaw=0), d("zoe", "face", "w2", face="shock"),
       d("zoe", "sink", "w2", to=3.2, dur=0.4, slam=True), d("zoe", "wave", "w2+0.3", face="worried"), d("zoe", "sink", "w3+0.2", to=8.5, dur=0.5)],
-     [s("zoe", 0, "medium", 40, follow=True), s("zoe", "w2", "medium", 20, "high", pose_at="w2+0.3")])
+     [s("zoe", 0, "medium", 40, follow=True), s("zoe", "w2", "medium", 20, "high", pose_at="w2+0.2")])
 beat("I'm Theo. The slowest kid in school.", {"theo": [0, 0.5, 0], "jax": [-11, -2.6, -90], "mia": [-16, -4.6, -90]},
      [d("theo", "wave", "w0", face="happy"), d("jax", "run", "w2", to=[24, -2.6]), d("mia", "run", "w2+0.1", to=[20, -6.5]),
       d("theo", "look", "w4", turn=-35), d("theo", "face", "w4", face="worried")],
