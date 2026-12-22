@@ -61,7 +61,7 @@ def decode(path):
     return np.frombuffer(raw, np.float32)
 
 
-def eleven_takes(lines, voice, speed, d):
+def eleven_takes(lines, voice, speed, d, stability=0.45, style=0.15):
     """Lines are read together in short paragraphs (a pause of 0.55 s or more ends one) so they flow, then cut apart
     at the silences. Returns [(audio, [(start, end, word)])] per line, times relative to that audio."""
     paras, cur = [], []
@@ -76,7 +76,7 @@ def eleven_takes(lines, voice, speed, d):
     out = []
     for n, (p, text) in enumerate(zip(paras, texts)):
         body = dict(text=text, model_id="eleven_multilingual_v2",
-                    voice_settings=dict(stability=0.45, similarity_boost=0.8, style=0.15, speed=speed))
+                    voice_settings=dict(stability=stability, similarity_boost=0.8, style=style, speed=speed))
         if n:
             body["previous_text"] = texts[n - 1]
         if n + 1 < len(texts):
@@ -114,13 +114,16 @@ def main():
     ap.add_argument("--voice")
     ap.add_argument("--elevenlabs", action="store_true")
     ap.add_argument("--speed", type=float, default=0.95, help="ElevenLabs only: 0.7 to 1.2")
+    ap.add_argument("--stability", type=float, default=0.45, help="ElevenLabs only: lower = livelier")
+    ap.add_argument("--style", type=float, default=0.15, help="ElevenLabs only: higher = more expressive")
     ap.add_argument("--pauses", type=float, default=1.0, help="scale every pause, 0.85 = a bit shorter")
     a = ap.parse_args()
     lines = json.load(open(os.path.join(a.clip, "voice_lines.json"), encoding="utf8"))
     d = os.path.join(a.clip, "audio", "lines")
     os.makedirs(d, exist_ok=True)
     if a.elevenlabs:
-        parts = eleven_takes(lines, a.voice or settings.load()["voice"]["elevenlabs_voice"], a.speed, d)
+        parts = eleven_takes(lines, a.voice or settings.load()["voice"]["elevenlabs_voice"], a.speed, d,
+                             a.stability, a.style)
     else:
         marks = asyncio.run(takes(lines, a.voice or "en-US-BrianNeural", d))
         parts = [(decode(os.path.join(d, "%02d.mp3" % i)), m) for i, m in enumerate(marks)]
