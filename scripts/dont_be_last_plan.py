@@ -22,7 +22,7 @@ beat("Monday, soccer. Goodbye, Ben.", {"ben": [0, 0.5, 0], "kai": [-6, -1, -40]}
      props=[dict(prop="soccer_ball", name="soccer", pos=[2.4, 1.6, 0])])
 beat("Tuesday, tag. Goodbye, Zoe.", {"zoe": [-9, 0.5, -90], "nora": [6, -1, 40]},
      [d("zoe", "run", 0, to=[0, 0.5], stop=True), d("nora", "face", face="joy"), d("zoe", "turn", "w1+0.4", yaw=0), d("zoe", "face", "w2", face="shock"),
-      d("zoe", "sink", "w2", to=3.2, dur=0.4, slam=True), d("zoe", "wave", "w2+0.3", face="worried"), d("zoe", "sink", "w3+0.2", to=8.5, dur=0.5)],
+      d("zoe", "sink", "w2", to=3.2, dur=0.4, slam=True), d("zoe", "wave", "w2+0.3", face="worried"), d("zoe", "sink", "w3+0.4", to=8.5, dur=0.5)],
      [s("zoe", 0, "medium", 40, follow=True), s("zoe", "w2", "medium", 20, "high", pose_at="w2+0.2")])
 beat("I'm Theo. The slowest kid in school.", {"theo": [0, 0.5, 0], "jax": [-11, -2.6, -90], "mia": [-16, -4.6, -90]},
      [d("theo", "wave", "w0", face="happy"), d("jax", "run", "w2", to=[24, -2.6]), d("mia", "run", "w2+0.1", to=[20, -6.5]),
